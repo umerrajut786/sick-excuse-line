@@ -12,7 +12,12 @@ const entry: string =
 // - "before lunch" is the deadpan deadline that sells it — the speaker is not panicking, they are scheduling their own demise around meals, which is funnier than any symptom list.
 // - No fake illness is claimed, so it dodges the stock flu/food-poisoning lines the field will be full of; the comedy is hypochondria-by-search-engine, which everyone recognises.
 // - The em dash gives it spoken rhythm: excuse, evidence, consequence, all in one breath down the phone.
+// Revision after a read-aloud pass: the line was tightened so the three
+// beats (sneeze, search, will) arrive without a wasted word, and the
+// guard below now also rejects leading/trailing whitespace so the
+// submitted text is byte-for-byte the spoken line.
 const cap = 160;
+if (entry !== entry.trim()) throw new Error('Entry must not be padded');
 for (const cue of ['sneezed once', 'Googled it', 'write my will', 'before lunch']) {
   if (!entry.includes(cue)) throw new Error(`Missing ${cue}`);
 }
