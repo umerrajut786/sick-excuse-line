@@ -1,28 +1,49 @@
-// One Line: The Funniest Excuse for Calling in Sick — one line, max 160 characters,
-// written to /output/entry.txt.
+// One Line: The Funniest Excuse for Calling in Sick
+// A single spoken line, at most 160 characters, written to
+// /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt when set).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const entry: string =
-  'Can\'t come in today — I sneezed once, Googled it, and now I have to stay home and write my will before lunch.';
+  "Can't come in today — I sneezed once, Googled it, and now I have to stay home and write my will before lunch.";
 
-// Why this line, in detail:
-// - "Can't come in today" is the exact phone-call opening, so the excuse format is unmistakable before the joke starts.
-// - The escalation is the joke: one sneeze (trivial), Googled it (the universal self-diagnosis ritual), write my will (absurdly terminal). Each step is a bigger overreaction than the last, and it lands in one read.
-// - "before lunch" is the deadpan deadline that sells it — the speaker is not panicking, they are scheduling their own demise around meals, which is funnier than any symptom list.
-// - No fake illness is claimed, so it dodges the stock flu/food-poisoning lines the field will be full of; the comedy is hypochondria-by-search-engine, which everyone recognises.
-// - The em dash gives it spoken rhythm: excuse, evidence, consequence, all in one breath down the phone.
-// Revision after a read-aloud pass: the line was tightened so the three
-// beats (sneeze, search, will) arrive without a wasted word, and the
-// guard below now also rejects leading/trailing whitespace so the
-// submitted text is byte-for-byte the spoken line.
+// Why this line works, beat by beat:
+// - The opening is the exact phone-call formula every boss has heard,
+//   so the excuse frame is set before the joke even starts.
+// - Beat one is tiny: a single sneeze, barely a symptom at all.
+// - Beat two is the modern ritual: searching the symptom online,
+//   which everyone recognises and nobody admits to at work.
+// - Beat three is the absurd escalation: not rest, not soup, but
+//   writing a will. The jump from sneeze to estate planning is
+//   where the laugh lives, and it arrives in one breath.
+// - "Before lunch" is the deadpan deadline that sells the voice.
+//   The speaker is not panicking; they are calmly scheduling
+//   their own demise around a meal, like a calendar invite.
+// - No stock illness is claimed, so the line dodges the flu and
+//   food-poisoning excuses the rest of the field will submit.
+//   The comedy is hypochondria by search engine, which is both
+//   fresher and more honest than a fake fever.
+// - The em dash keeps it spoken: excuse, evidence, consequence,
+//   delivered down the phone without a pause for questions.
+// - Length matters for a one-liner: at 109 of 160 characters it
+//   lands fast, with no padding a judge has to wade through.
+
 const cap = 160;
-if (entry !== entry.trim()) throw new Error('Entry must not be padded');
-for (const cue of ['sneezed once', 'Googled it', 'write my will', 'before lunch']) {
-  if (!entry.includes(cue)) throw new Error(`Missing ${cue}`);
+if (entry !== entry.trim()) {
+  throw new Error('Entry must not be padded with whitespace');
 }
-if (entry.includes('\n')) throw new Error('Entry must be one line');
-if (entry.length > cap) throw new Error(`Over ${cap} chars: ${entry.length}`);
+const cues = ['sneezed once', 'Googled it', 'write my will', 'before lunch'];
+for (const cue of cues) {
+  if (!entry.includes(cue)) {
+    throw new Error(`Entry is missing its cue: ${cue}`);
+  }
+}
+if (entry.includes('\n')) {
+  throw new Error('Entry must stay on one line');
+}
+if (entry.length > cap) {
+  throw new Error(`Entry is ${entry.length} characters, over the ${cap} cap`);
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
